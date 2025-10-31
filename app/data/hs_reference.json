@@ -1,0 +1,50 @@
+[
+  {
+    "code": "0101.21.00.00",
+    "title": "Live horses, pure-bred breeding animals",
+    "keywords": ["horse", "stallion", "mare", "equine", "breeding"],
+    "description": "Animals classified as pure-bred breeding horses for agricultural purposes.",
+    "notes": "Usually duty free under MFN; requires veterinary certificates.",
+    "duty_rate": 0.0
+  },
+  {
+    "code": "0201.30.00.00",
+    "title": "Fresh or chilled bovine meat, boneless",
+    "keywords": ["beef", "bovine", "meat", "steak", "boneless"],
+    "description": "Boneless cuts of fresh or chilled beef intended for consumption.",
+    "notes": "Subject to sanitary certifications and potential tariff-rate quotas.",
+    "duty_rate": 0.0
+  },
+  {
+    "code": "6110.20.00.00",
+    "title": "Sweaters, pullovers and similar articles, of cotton",
+    "keywords": ["sweater", "pullover", "hoodie", "cotton", "knitwear"],
+    "description": "Knitted or crocheted garments made of cotton fibers for the upper body.",
+    "notes": "Verify gender and size for additional statistical suffixes.",
+    "duty_rate": 18.0
+  },
+  {
+    "code": "8517.62.00.00",
+    "title": "Machines for reception, conversion and transmission of voice, images or other data",
+    "keywords": ["smartphone", "cell phone", "mobile", "wireless", "communication"],
+    "description": "Communication devices such as smartphones capable of transmitting data wirelessly.",
+    "notes": "Includes smartphones and similar multi-function communication devices.",
+    "duty_rate": 0.0
+  },
+  {
+    "code": "8703.23.00.90",
+    "title": "Motor cars with spark-ignition engine, cylinder capacity 1500-3000 cc",
+    "keywords": ["car", "automobile", "vehicle", "sedan", "gasoline"],
+    "description": "Passenger motor vehicles equipped with spark-ignition internal combustion engines between 1500cc and 3000cc.",
+    "notes": "Confirm number of seats and hybrid features for precision classification.",
+    "duty_rate": 6.1
+  },
+  {
+    "code": "9403.60.90.11",
+    "title": "Wooden furniture for offices",
+    "keywords": ["desk", "wooden", "office", "furniture", "workstation"],
+    "description": "Wooden office furniture including desks, tables and similar items.",
+    "notes": "Check for composite materials or adjustable mechanisms that may change classification.",
+    "duty_rate": 9.5
+  }
+]
