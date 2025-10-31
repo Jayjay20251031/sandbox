@@ -1,0 +1,130 @@
+:root {
+  color-scheme: light dark;
+  --accent: #005ea5;
+  --background: #f3f6f9;
+  --text: #1f2933;
+  --border: #d1d9e0;
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header,
+main,
+footer {
+  width: min(960px, 95vw);
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+header h1 {
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  margin-top: 0;
+  color: #4a5568;
+}
+
+form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea,
+input[type='number'] {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+button {
+  justify-self: start;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+button:hover {
+  background: #00406f;
+}
+
+#results-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+}
+
+.result-card h3 {
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.result-card .code {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.result-card .confidence {
+  font-size: 0.9rem;
+  color: #2f855a;
+}
+
+.result-card p {
+  margin: 0.4rem 0;
+}
+
+#error {
+  background: #fde8e8;
+  color: #c53030;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #fc8181;
+}
+
+footer {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: #4a5568;
+  text-align: center;
+  padding-bottom: 2rem;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canadian HS Code Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Canadian HS Code Assistant</h1>
+      <p>
+        Enter a detailed description of your product to receive suggested HS codes and supporting context.
+      </p>
+    </header>
+    <main>
+      <form id="classification-form">
+        <label for="description">Product description</label>
+        <textarea id="description" name="description" rows="6" placeholder="Describe the product, materials, and intended use"></textarea>
+        <label for="limit">Number of suggestions</label>
+        <input id="limit" name="limit" type="number" min="1" max="10" value="5" />
+        <button type="submit">Classify</button>
+      </form>
+      <section id="results" hidden>
+        <h2>Suggested HS codes</h2>
+        <div id="results-container"></div>
+      </section>
+      <section id="error" hidden>
+        <h2>Unable to classify</h2>
+        <p id="error-message"></p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Suggestions are informational only. Confirm with the Canadian Border Services Agency before importing.
+      </p>
+    </footer>
+    <script>
+      const form = document.getElementById('classification-form');
+      const resultsSection = document.getElementById('results');
+      const resultsContainer = document.getElementById('results-container');
+      const errorSection = document.getElementById('error');
+      const errorMessage = document.getElementById('error-message');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const description = document.getElementById('description').value.trim();
+        const limit = parseInt(document.getElementById('limit').value, 10) || 5;
+
+        if (description.length < 10) {
+          showError('Please provide a description with at least 10 characters.');
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/classify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ description, limit }),
+          });
+
+          if (!response.ok) {
+            const body = await response.json();
+            throw new Error(body.detail || 'Classification request failed.');
+          }
+
+          const body = await response.json();
+          renderResults(body.results);
+        } catch (error) {
+          showError(error.message);
+        }
+      });
+
+      function renderResults(results) {
+        resultsSection.hidden = false;
+        errorSection.hidden = true;
+        resultsContainer.innerHTML = '';
+
+        results.forEach((result) => {
+          const article = document.createElement('article');
+          article.className = 'result-card';
+          article.innerHTML = `
+            <h3>
+              <span class="code">${result.code}</span>
+              <span class="confidence">${result.confidence}% confidence</span>
+            </h3>
+            <p class="title">${result.title}</p>
+            <p class="description">${result.description}</p>
+            <p class="notes"><strong>Notes:</strong> ${result.notes}</p>
+            <p class="keywords"><strong>Matched keywords:</strong> ${result.matched_keywords.join(', ')}</p>
+            <p class="duty"><strong>MFN duty rate:</strong> ${result.duty_rate}%</p>
+          `;
+          resultsContainer.appendChild(article);
+        });
+      }
+
+      function showError(message) {
+        resultsSection.hidden = true;
+        errorSection.hidden = false;
+        errorMessage.textContent = message;
+      }
+    </script>
+  </body>
+</html>
